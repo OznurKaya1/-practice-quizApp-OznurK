@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Quiz</title>
+  <style>
+    #box { background-color: antiquewhite; padding: 10px; width: 300px; }
+    button { margin: 3px; }
+  </style>
+</head>
+<body>
+  <header><h1><em>Welcome to the Mini Quiz!</em></h1></header>
+
+  <main>
+    <section class="container centered">
+      <div id="box">
+        <h4 id="question">What is the capital of Italy?</h4>
+        <div id="answers"></div>
+        <p id="feedback"></p>
+        <button id="nextButton">Next</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    window.addEventListener("load", function() {
+      const box = document.getElementById("box");
+      const questionEl = document.getElementById("question");
+      const answersEl = document.getElementById("answers");
+      const feedbackEl = document.getElementById("feedback");
+      const nextButton = document.getElementById("nextButton");
+
+      // Quiz data
+      const quiz = [
+        {
+          question: "What is the capital of Italy?",
+          options: {
+            istanbul: "Wrong! Istanbul is not the capital of Italy.",
+            paris: "Wrong! Paris is not the capital of Italy.",
+            rome: "Correct! Rome is the capital of Italy!",
+            london: "Wrong! London is not the capital of Italy."
+          }
+        },
+        {
+          question: "What color is the sky on a clear day?",
+          options: {
+            red: "Wrong! Not red.",
+            blue: "Correct! The sky looks blue.",
+            green: "Nope! Not green.",
+            yellow: "No! It’s not yellow."
+          }
+        },
+        {
+          question: "Which animal says 'meow'?",
+          options: {
+            dog: "Nope! Dogs bark.",
+            bird: "No! Birds chirp.",
+            cat: "Correct! Cats say meow.",
+            cow: "No! Cows say moo."
+          }
+        }
+      ];
+
+      let current = 0;
+
+      // Function to show a question
+      function showQuestion() {
+        feedbackEl.textContent = "";
+        const q = quiz[current];
+        questionEl.textContent = q.question;
+
+        // Clear old buttons
+        answersEl.innerHTML = "";
+
+        // Create new buttons
+        Object.keys(q.options).forEach(id => {
+          const btn = document.createElement("button");
+          btn.textContent = id.charAt(0).toUpperCase() + id.slice(1);
+          btn.addEventListener("click", function() {
+            feedbackEl.textContent = q.options[id];
+          });
+          answersEl.appendChild(btn);
+        });
+      }
+
+      // Next button
+      nextButton.addEventListener("click", function() {
+        current++;
+        if (current < quiz.length) {
+          showQuestion();
+        } else {
+          questionEl.textContent = "Quiz complete!";
+          answersEl.innerHTML = "";
+          feedbackEl.textContent = "";
+          nextButton.style.display = "none";
+        }
+      });
+
+      // Show first question when page loads
+      showQuestion();
+    });
+  </script>
+</body>
+</html>
